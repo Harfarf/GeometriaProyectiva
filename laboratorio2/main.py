@@ -1,6 +1,17 @@
+import sys
+import numpy as np
+import matplotlib
+import cv2
+
 def main():
-    print("Hello from laboratorio2!")
+    print("Hello world!")
 
 
-if __name__ == "__main__":
-    main()
+
+
+
+main()
+print("Python", sys.version.split()[0])
+print("NumPy", np.__version__)
+print("Matplotlib", matplotlib.__version__)
+print("OpenCV", cv2.__version__)
