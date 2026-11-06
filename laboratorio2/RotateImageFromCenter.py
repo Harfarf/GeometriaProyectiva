@@ -36,7 +36,7 @@ FinalMatrix = T3 @ T2 @ T1
 
 
 #------------------Rotate Image with WarpPerspective
-logoFinal = cv2.warpPerspective(
+logoRotated = cv2.warpPerspective(
     logo, 
     FinalMatrix, 
     (logoWidth, logoHeight)
@@ -78,7 +78,7 @@ plt.imshow(logo)
 plt.title("Logo")
 
 plt.subplot(2, 2, 2)
-plt.imshow(logoFinal)
+plt.imshow(logoRotated)
 plt.title("Logo Rotated")
 
 plt.subplot(2, 2, 3)
