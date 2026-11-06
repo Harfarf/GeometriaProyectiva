@@ -75,19 +75,18 @@ for row in range(logoBackwardHeight):
 #------------------Print/Show
 plt.subplot(2, 2, 1)
 plt.imshow(logo)
-plt.title("Logo")
+plt.title("Imagen")
 
 plt.subplot(2, 2, 2)
 plt.imshow(logoRotated)
-plt.title("Logo Rotated")
+plt.title("Imagen Rotated")
 
 plt.subplot(2, 2, 3)
 plt.imshow(logoForward)
-plt.title("Logo Forward")
+plt.title("Imagen Forward")
 
 plt.subplot(2, 2, 4)
 plt.imshow(logoBackward)
-plt.title("Logo Backward")
+plt.title("Imagen Backward")
 
-plt.tight_layout()
 plt.show()
