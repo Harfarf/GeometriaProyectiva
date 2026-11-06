@@ -7,7 +7,7 @@ import numpy as np
 logo = cv2.imread("./GeometriaProyectiva/img/Apollo_11_Launch.jpg", cv2.IMREAD_COLOR)
 
 logoHeight, logoWidth, _ = logo.shape
-logoCenter = (logoWidth/2, logoHeight/2) # x: width, y: height
+logoCenter = (logoWidth/2, logoHeight/2)
 radiansToRotate = np.deg2rad(45)
 
 #------------------Functions
