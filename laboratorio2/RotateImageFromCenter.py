@@ -28,12 +28,14 @@ def ApplyRotationMatrix(alpha):
     return RotationMatrix
 
 
-#------------------Rotate Image with WarpPerspective
+#------------------Generate Homography
 T1 = ApplyTranslationMatrix(-logoCenter[0],-logoCenter[1])
 T2 = ApplyRotationMatrix(radiansToRotate)
 T3 = ApplyTranslationMatrix(logoCenter[0],logoCenter[1])
 FinalMatrix = T3 @ T2 @ T1
 
+
+#------------------Rotate Image with WarpPerspective
 logoFinal = cv2.warpPerspective(
     logo, 
     FinalMatrix, 
