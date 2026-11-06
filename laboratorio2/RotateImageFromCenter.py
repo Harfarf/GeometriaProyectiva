@@ -28,7 +28,7 @@ def ApplyRotationMatrix(alpha):
     return RotationMatrix
 
 
-#------------------Apply Functions
+#------------------Rotate Image with WarpPerspective
 T1 = ApplyTranslationMatrix(-logoCenter[0],-logoCenter[1])
 T2 = ApplyRotationMatrix(radiansToRotate)
 T3 = ApplyTranslationMatrix(logoCenter[0],logoCenter[1])
@@ -44,28 +44,28 @@ logoFinal = cv2.warpPerspective(
 #--------------------Forward
 logoForward = np.zeros_like(logo)
 
-for fila in range(logoHeight):
-    for columna in range(logoWidth):
-        x,y,w = FinalMatrix @ np.array([columna, fila, 1])
-        new_columna = np.round(x/w).astype(int)
-        new_fila = np.round(y/w).astype(int)
+for row in range(logoHeight):
+    for column in range(logoWidth):
+        x,y,w = FinalMatrix @ np.array([column, row, 1])
+        new_column = np.round(x/w).astype(int) #convert to Euclidean
+        new_row = np.round(y/w).astype(int)
 
-        if 0 < new_fila < logoHeight and 0 < new_columna < logoWidth:
-            logoForward[new_fila, new_columna] = logo[fila, columna]
+        if 0 < new_row < logoHeight and 0 < new_column < logoWidth:
+            logoForward[new_row, new_column] = logo[row, column]
 
 
 #--------------------Backward
 logoBackward = np.zeros_like(logo)
 logoBackwardHeight, logoBackwardWidth, _ = logo.shape
 
-for fila in range(logoBackwardHeight):
-    for columna in range(logoBackwardWidth):
-        x,y,w = np.linalg.inv(FinalMatrix) @ np.array([columna, fila, 1])
-        new_columna = np.round(x/w).astype(int)
-        new_fila = np.round(y/w).astype(int)
+for row in range(logoBackwardHeight):
+    for column in range(logoBackwardWidth):
+        x,y,w = np.linalg.inv(FinalMatrix) @ np.array([column, row, 1])
+        new_column = np.round(x/w).astype(int) #convert to Euclidean
+        new_row = np.round(y/w).astype(int)
 
-        if 0 < new_fila < logoBackwardHeight and 0 < new_columna < logoBackwardWidth:
-            logoBackward[fila, columna] = logo[new_fila, new_columna]
+        if 0 < new_row < logoBackwardHeight and 0 < new_column < logoBackwardWidth:
+            logoBackward[row, column] = logo[new_row, new_column]
 
 
 
