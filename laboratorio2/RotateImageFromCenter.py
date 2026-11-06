@@ -4,7 +4,7 @@ import numpy as np
 
 
 #------------------Logo Data
-logo = cv2.imread("./GeometriaProyectiva/img/logo.jpg", cv2.IMREAD_COLOR)
+logo = cv2.imread("./GeometriaProyectiva/img/Apollo_11_Launch.jpg", cv2.IMREAD_COLOR)
 
 logoHeight, logoWidth, _ = logo.shape
 logoCenter = (logoWidth/2, logoHeight/2) # x: width, y: height
@@ -29,22 +29,6 @@ def ApplyRotationMatrix(alpha):
 
 
 #------------------Apply Functions
-""" logoMoved = cv2.warpPerspective(
-    logo, 
-    ApplyTranslationMatrix(-logoCenter[0],-logoCenter[1]), 
-    (logoWidth, logoHeight)
-)
-logoRotated = cv2.warpPerspective(
-    logoMoved,
-    ApplyRotationMatrix(radiansToRotate),
-    (logoWidth, logoHeight)
-)
-logoMovedFinal = cv2.warpPerspective(
-    logoRotated, 
-    ApplyTranslationMatrix(logoCenter[0],logoCenter[1]), 
-    (logoWidth, logoHeight)
-) """
-
 T1 = ApplyTranslationMatrix(-logoCenter[0],-logoCenter[1])
 T2 = ApplyRotationMatrix(radiansToRotate)
 T3 = ApplyTranslationMatrix(logoCenter[0],logoCenter[1])
@@ -57,6 +41,37 @@ logoFinal = cv2.warpPerspective(
 )
 
 
+#--------------------Forward
+logoForward = np.zeros_like(logo)
+
+for fila in range(logoHeight):
+    for columna in range(logoWidth):
+        x,y,w = FinalMatrix @ np.array([columna, fila, 1])
+        new_columna = np.round(x/w).astype(int)
+        new_fila = np.round(y/w).astype(int)
+
+        if 0 < new_fila < logoHeight and 0 < new_columna < logoWidth:
+            logoForward[new_fila, new_columna] = logo[fila, columna]
+
+
+
+
 #------------------Print/Show
+plt.subplot(2, 2, 1)
+plt.imshow(logo)
+plt.title("Logo")
+
+plt.subplot(2, 2, 2)
 plt.imshow(logoFinal)
+plt.title("Logo Rotated")
+
+plt.subplot(2, 2, 3)
+plt.imshow(logoForward)
+plt.title("Logo Forward")
+
+plt.subplot(2, 2, 4)
+plt.imshow(logoForward)
+plt.title("Logo Backward")
+
+plt.tight_layout()
 plt.show()
