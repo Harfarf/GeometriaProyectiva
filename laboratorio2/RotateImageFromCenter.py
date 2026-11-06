@@ -54,6 +54,20 @@ for fila in range(logoHeight):
             logoForward[new_fila, new_columna] = logo[fila, columna]
 
 
+#--------------------Backward
+logoBackward = np.zeros_like(logo)
+logoBackwardHeight, logoBackwardWidth, _ = logo.shape
+
+for fila in range(logoBackwardHeight):
+    for columna in range(logoBackwardWidth):
+        x,y,w = np.linalg.inv(FinalMatrix) @ np.array([columna, fila, 1])
+        new_columna = np.round(x/w).astype(int)
+        new_fila = np.round(y/w).astype(int)
+
+        if 0 < new_fila < logoBackwardHeight and 0 < new_columna < logoBackwardWidth:
+            logoBackward[fila, columna] = logo[new_fila, new_columna]
+
+
 
 
 #------------------Print/Show
@@ -70,7 +84,7 @@ plt.imshow(logoForward)
 plt.title("Logo Forward")
 
 plt.subplot(2, 2, 4)
-plt.imshow(logoForward)
+plt.imshow(logoBackward)
 plt.title("Logo Backward")
 
 plt.tight_layout()
