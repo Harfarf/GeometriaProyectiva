@@ -5,6 +5,7 @@ import numpy as np
 
 #------------------Logo Data
 logo = cv2.imread("./GeometriaProyectiva/img/Apollo_11_Launch.jpg", cv2.IMREAD_COLOR)
+logo = cv2.cvtColor(logo, cv2.COLOR_BGR2RGB)
 
 logoHeight, logoWidth, _ = logo.shape
 logoCenter = (logoWidth/2, logoHeight/2)
@@ -12,7 +13,7 @@ radiansToRotate = np.deg2rad(45)
 
 #------------------Functions
 def ApplyTranslationMatrix(Tx,Ty):
-    TranslationMatrix = np.float32([
+    TranslationMatrix = np.array([
         [1, 0, Tx],
         [0, 1, Ty],
         [0, 0, 1]
@@ -20,7 +21,7 @@ def ApplyTranslationMatrix(Tx,Ty):
     return TranslationMatrix
 
 def ApplyRotationMatrix(alpha):
-    RotationMatrix = np.float32([
+    RotationMatrix = np.array([
         [np.cos(alpha), -np.sin(alpha), 0],
         [np.sin(alpha), np.cos(alpha), 0],
         [0, 0, 1]
