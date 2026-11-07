@@ -2,3 +2,14 @@
 
 
 #-------------REFERENCIAS-------------
+
+
+
+#------------------------------
+Se pueden usar NumPy, SciPy, matplotlib y las siguientes funciones de OpenCV:
+■ imread, imwrite, imshow, waitKey y destroyAllWindows.
+■ split, merge y cvtColor.
+■ line, circle, rectangle, drawContours, putText, drawFrameAxes y Rodrigues.
+■ La clase VideoWriter.
+■ findChessboardCorners y drawChessboardCorners.
+■ Las funciones definidas en camera_calibration_show_extrinsics.py.
