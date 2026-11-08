@@ -32,8 +32,8 @@ chess_dimensions = (9, 6) #is not squares is internal corners
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
-purpleColor = (180, 50, 180)
-orangeColor = (252, 94, 3)
+purpleColor = (180, 50, 180) #bgr
+orangeColor = (0, 165, 255) #bgr
 
 
 
@@ -46,7 +46,7 @@ chess_corners_real_world = np.array([
 ])
 
 _, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
-cv2.drawChessboardCorners(frame1, chess_dimensions, chess_corners_image, _)
+#cv2.drawChessboardCorners(frame1, chess_dimensions, chess_corners_image, _)
 chess_corners_image = np.array([
     chess_corners_image[45], #bottom left
     chess_corners_image[0],  #top left
@@ -60,6 +60,7 @@ Homography = Homography / Homography[2, 2] #divide every element by last element
 Homography_inv = np.linalg.inv(Homography) # ChessBoard coordinates → Image points
 
 #------------------Paint First Square
+square_in_chessBoard = frame1.copy()
 square_real_world = np.array([
     [0, 0],
     [8, 0],
@@ -68,11 +69,12 @@ square_real_world = np.array([
 ])
 square_in_image = ApplyHomographyToPoints(square_real_world, Homography_inv)
 cv2.drawContours(
-    frame1, [square_in_image],
+    square_in_chessBoard, [square_in_image],
     -1, orangeColor, 3
 )
 
 #------------------Paint Second Square
+square2_in_chessBoard = frame1.copy()
 square2_real_world = np.array([
     [2, 2],
     [10, 2],
@@ -81,16 +83,15 @@ square2_real_world = np.array([
 ])
 square2_in_image = ApplyHomographyToPoints(square2_real_world, Homography_inv)
 cv2.drawContours(
-    frame1, [square2_in_image],
+    square2_in_chessBoard, [square2_in_image],
     -1, purpleColor, 3
 )
 
 #------------------Visualize Result
-print("Homography",Homography)
 plt.imshow(frame1)
 plt.show()
 
 #------------------Save Data
 np.savetxt(projectFolderPath +"/resultados/parte1_H.txt", Homography)
-cv2.imwrite(projectFolderPath +"/resultados/parte1_2.png", frame1)
-cv2.imwrite(projectFolderPath +"/resultados/parte1_3.png", frame1)
+cv2.imwrite(projectFolderPath +"/resultados/parte1_2.png", square_in_chessBoard)
+cv2.imwrite(projectFolderPath +"/resultados/parte1_3.png", square2_in_chessBoard)
