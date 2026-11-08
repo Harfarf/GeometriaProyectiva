@@ -44,7 +44,7 @@ chess_corners_real_world = np.array([
 ])
 
 
-#------------------Paint First Square in Video
+#------------------Paint Square in Video
 codec = cv2.VideoWriter_fourcc(*"mp4v")
 video = cv2.VideoWriter(
     project_folder_path + "/resultados/parte2.mp4",
@@ -52,13 +52,14 @@ video = cv2.VideoWriter(
     30,
     (frame_width, frame_height)
 )
+
 for i in range(1,735):
     frame_name = project_folder_path + f"/datos/imagenes/img_{i:03d}.jpg"
     current_frame = cv2.imread(frame_name)
 
     #------Get chess board corners per frame
     corners_found, chess_corners_image = cv2.findChessboardCorners(current_frame, chess_dimensions)
-    cv2.drawChessboardCorners(current_frame, chess_dimensions, chess_corners_image, corners_found)
+    #cv2.drawChessboardCorners(current_frame, chess_dimensions, chess_corners_image, corners_found)
 
     if not corners_found:
         video.write(current_frame)
@@ -72,24 +73,37 @@ for i in range(1,735):
     ])
 
     #------Generate Homography #TODO: not use findhomography??
-    Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC)
+    Homography, _ = cv2.findHomography(chess_corners_real_world, chess_corners_image, cv2.RANSAC)
     Homography = Homography / Homography[2, 2]
-    Homography_inv = np.linalg.inv(Homography)
 
-    #------Generate Square per frame
+    #------Generate Squares per frame
     square_real_world = np.array([
         [0, 0],
         [8, 0],
         [8, 8],
         [0, 8]
     ])
-    square_in_image = ApplyHomographyToPoints(square_real_world, Homography_inv)
+    square_in_image = ApplyHomographyToPoints(square_real_world, Homography)
     cv2.drawContours(
         current_frame, [square_in_image],
         -1, orange_color, 3
+    )
+
+    square2_real_world = np.array([
+        [2, 2],
+        [10, 2],
+        [10, 10],
+        [2, 10]
+    ])
+    square2_in_image = ApplyHomographyToPoints(square2_real_world, Homography)
+    cv2.drawContours(
+        current_frame, [square2_in_image],
+        -1, purple_color, 3
     )
 
     #------Add frame to video
     video.write(current_frame)
 
 video.release()
+
+print("done")
