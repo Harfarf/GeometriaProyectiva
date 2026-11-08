@@ -5,8 +5,8 @@ import numpy as np
 
 
 #------------------Image Data
-projectFolderPath = "./GeometriaProyectiva/FinalProject"
-frame1 = cv2.imread(projectFolderPath + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
+project_folder_path = "./GeometriaProyectiva/FinalProject"
+frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
 frame_height, frame_width, _ = frame1.shape
 
 chess_cell_size = 4
@@ -90,6 +90,6 @@ plt.imshow(frame1)
 plt.show()
 
 #------------------Save Data
-np.savetxt(projectFolderPath +"/resultados/parte1_H.txt", Homography)
-cv2.imwrite(projectFolderPath +"/resultados/parte1_2.png", square_in_chessBoard)
-cv2.imwrite(projectFolderPath +"/resultados/parte1_3.png", square2_in_chessBoard)
+np.savetxt(project_folder_path +"/resultados/parte1_H.txt", Homography)
+cv2.imwrite(project_folder_path +"/resultados/parte1_2.png", square_in_chessBoard)
+cv2.imwrite(project_folder_path +"/resultados/parte1_3.png", square2_in_chessBoard)
