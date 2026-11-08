@@ -9,9 +9,9 @@ def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
 
     for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1])
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to proyective
 
-        new_x = int(np.round(x / w))
+        new_x = int(np.round(x / w)) #round y paso a euclidean
         new_y = int(np.round(y / w))
 
         transformed_points.append([new_x, new_y])
@@ -23,7 +23,8 @@ def ApplyHomographyToPoints(points, HomographyToApply):
 
 
 #------------------Image Data
-frame1 = cv2.imread("./GeometriaProyectiva/FinalProject/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
+projectFolderPath = "./GeometriaProyectiva/FinalProject"
+frame1 = cv2.imread(projectFolderPath + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
 frame_height, frame_width, _ = frame1.shape
 
 chess_cell_size = 4
@@ -54,8 +55,9 @@ chess_corners_image = np.array([
 ])
 
 #------------------Generate Homography #TODO: not use findhomography??
-Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) #Image points to ChessBoard coordinates
-Homography_inv = np.linalg.inv(Homography) #ChessBoard coordinates to Image points
+Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) # Image points → ChessBoard coordinates
+Homography = Homography / Homography[2, 2] #divide every element by last element so that last element is '1'
+Homography_inv = np.linalg.inv(Homography) # ChessBoard coordinates → Image points
 
 #------------------Paint First Square
 square_real_world = np.array([
@@ -88,12 +90,7 @@ print("Homography",Homography)
 plt.imshow(frame1)
 plt.show()
 
-
-
-
-
-
-
-
-
-
+#------------------Save Data
+np.savetxt(projectFolderPath +"/resultados/parte1_H.txt", Homography)
+cv2.imwrite(projectFolderPath +"/resultados/parte1_2.png", frame1)
+cv2.imwrite(projectFolderPath +"/resultados/parte1_3.png", frame1)
