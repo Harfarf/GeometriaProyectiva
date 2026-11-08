@@ -31,6 +31,11 @@ chess_dimensions = (9, 6) #is not squares is internal corners
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
+purpleColor = (180, 50, 180)
+orangeColor = (252, 94, 3)
+
+
+
 #------------------Generate Chess Arrays
 chess_corners_real_world = np.array([
     [0, 0],
@@ -52,7 +57,7 @@ chess_corners_image = np.array([
 Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) #Image points to ChessBoard coordinates
 Homography_inv = np.linalg.inv(Homography) #ChessBoard coordinates to Image points
 
-#------------------Paint Sqare
+#------------------Paint First Square
 square_real_world = np.array([
     [0, 0],
     [8, 0],
@@ -62,9 +67,21 @@ square_real_world = np.array([
 square_in_image = ApplyHomographyToPoints(square_real_world, Homography_inv)
 cv2.drawContours(
     frame1, [square_in_image],
-    -1, (0, 255, 0), 3
+    -1, orangeColor, 3
 )
 
+#------------------Paint Second Square
+square2_real_world = np.array([
+    [2, 2],
+    [10, 2],
+    [10, 10],
+    [2, 10]
+])
+square2_in_image = ApplyHomographyToPoints(square2_real_world, Homography_inv)
+cv2.drawContours(
+    frame1, [square2_in_image],
+    -1, purpleColor, 3
+)
 
 #------------------Visualize Result
 print("Homography",Homography)
