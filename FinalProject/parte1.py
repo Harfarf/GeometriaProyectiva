@@ -4,6 +4,21 @@ import numpy as np
 
 
 
+#------------------Image Data
+projectFolderPath = "./GeometriaProyectiva/FinalProject"
+frame1 = cv2.imread(projectFolderPath + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
+frame_height, frame_width, _ = frame1.shape
+
+chess_cell_size = 4
+chess_dimensions = (9, 6) #is not squares is internal corners
+chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
+chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
+
+purpleColor = (180, 50, 180) #bgr
+orangeColor = (0, 165, 255) #bgr
+
+
+
 #------------------Helper Functions
 def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
@@ -17,23 +32,6 @@ def ApplyHomographyToPoints(points, HomographyToApply):
         transformed_points.append([new_x, new_y])
 
     return np.array(transformed_points, dtype=np.int32)
-
-
-
-
-
-#------------------Image Data
-projectFolderPath = "./GeometriaProyectiva/FinalProject"
-frame1 = cv2.imread(projectFolderPath + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
-frame_height, frame_width, _ = frame1.shape
-
-chess_cell_size = 4
-chess_dimensions = (9, 6) #is not squares is internal corners
-chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
-chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
-
-purpleColor = (180, 50, 180) #bgr
-orangeColor = (0, 165, 255) #bgr
 
 
 
