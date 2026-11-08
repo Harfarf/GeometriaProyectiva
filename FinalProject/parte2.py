@@ -13,8 +13,10 @@ chess_dimensions = (9, 6) #is not squares is internal corners
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
-purple_color = (180, 50, 180) #bgr
-orange_color = (0, 165, 255) #bgr
+ #colors in bgr
+purple_color = (180, 50, 180)
+orange_color = (0, 165, 255)
+green_color = (100, 220, 0)
 
 
 
@@ -23,9 +25,9 @@ def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
 
     for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to proyective
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
 
-        new_x = int(np.round(x / w)) #round y paso a euclidean
+        new_x = int(np.round(x / w)) #round and convert to Euclidean
         new_y = int(np.round(y / w))
 
         transformed_points.append([new_x, new_y])
@@ -43,7 +45,7 @@ chess_corners_real_world = np.array([
 ])
 
 
-#------------------Paint Square in Video
+#------------------Paint Squares in Video
 codec = cv2.VideoWriter_fourcc(*"mp4v")
 video = cv2.VideoWriter(
     project_folder_path + "/resultados/parte2.mp4",
@@ -58,14 +60,27 @@ squares_real_world = [
         [8, 0],
         [8, 8],
         [0, 8]
-    ]), orange_color),
+    ]), green_color),
 
     (np.array([
         [2, 2],
         [10, 2],
         [10, 10],
         [2, 10]
-    ]), purple_color)
+    ]), purple_color),
+
+    (np.array([
+        [26, 19],
+        [27, 16],
+        [30, 16],
+        [27.5, 14],
+        [28.5, 11],
+        [26, 13],
+        [23.5, 11],
+        [24.5, 14],
+        [22, 16],
+        [25, 16]
+    ]), orange_color)
 ]
 
 for i in range(1,735):
@@ -100,5 +115,3 @@ for i in range(1,735):
     video.write(current_frame)
 
 video.release()
-
-print("done")
