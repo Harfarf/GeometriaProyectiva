@@ -3,7 +3,26 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-#------------------Logo Data
+
+#------------------Helper Functions
+def ApplyHomographyToPoints(points, HomographyToApply):
+    transformed_points = []
+
+    for point in points:
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1])
+
+        new_x = int(np.round(x / w))
+        new_y = int(np.round(y / w))
+
+        transformed_points.append([new_x, new_y])
+
+    return np.array(transformed_points, dtype=np.int32)
+
+
+
+
+
+#------------------Image Data
 frame1 = cv2.imread("./GeometriaProyectiva/FinalProject/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
 frame_height, frame_width, _ = frame1.shape
 
@@ -20,20 +39,43 @@ chess_corners_real_world = np.array([
     [chess_width, 0]
 ])
 
-_, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions, flags=None)
+_, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
 chess_corners_image = np.array([
-    [int(min(p[0] for p in chess_corners_image)), int(min(p[1] for p in chess_corners_image))], # smallest X, smallest Y
-    [int(max(p[0] for p in chess_corners_image)), int(min(p[1] for p in chess_corners_image))], # largest X, smallest Y
-    [int(max(p[0] for p in chess_corners_image)), int(max(p[1] for p in chess_corners_image))], # largest X, largest Y
-    [int(min(p[0] for p in chess_corners_image)), int(max(p[1] for p in chess_corners_image))]  # smallest X, largest Y
+    chess_corners_image[45], #bottom left
+    chess_corners_image[0],  #top left
+    chess_corners_image[8],  #top right
+    chess_corners_image[53]  #bottom right
 ])
 
-#------------------Generate Homography
-Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC)
+#------------------Generate Homography #TODO: not use findhomography??
+Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) #Image points to Chess Board coordinates
+Homography_inv = np.linalg.inv(Homography) #Chess Board coordinates to Image points
 
+#------------------Paint Sqare
+square_real_world = np.array([
+    [0, 0],
+    [8, 0],
+    [8, 8],
+    [0, 8]
+])
+square_in_image = ApplyHomographyToPoints(square_real_world, Homography_inv)
+cv2.drawContours(
+    frame1, [square_in_image],
+    -1, (0, 255, 0), 3
+)
 
 
 #------------------Visualize Result
 print("Homography",Homography)
 plt.imshow(frame1)
 plt.show()
+
+
+
+
+
+
+
+
+
+
