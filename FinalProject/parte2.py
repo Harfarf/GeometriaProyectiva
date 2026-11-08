@@ -9,11 +9,11 @@ frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMR
 frame_height, frame_width, _ = frame1.shape
 
 chess_cell_size = 4
-chess_dimensions = (9, 6) #is not squares is internal corners
-chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
-chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
+chess_dimensions = (9, 6)
+chess_width = chess_cell_size * (chess_dimensions[0] - 1)
+chess_height = chess_cell_size * (chess_dimensions[1] - 1)
 
- #colors in bgr
+#colors in bgr
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)
 green_color = (100, 220, 0)
@@ -102,7 +102,7 @@ for i in range(1,735):
         chess_corners_image[53]  #bottom right
     ])
 
-    #------Generate Homography #TODO: not use findhomography??
+    #------Generate Homography per frame
     Homography, _ = cv2.findHomography(chess_corners_real_world, chess_corners_image, cv2.RANSAC)
     Homography = Homography / Homography[2, 2]
 
@@ -114,4 +114,5 @@ for i in range(1,735):
     #------Add frame to video
     video.write(current_frame)
 
+#------------------Save Data
 video.release()

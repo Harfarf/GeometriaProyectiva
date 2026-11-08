@@ -10,12 +10,13 @@ frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMR
 frame_height, frame_width, _ = frame1.shape
 
 chess_cell_size = 4
-chess_dimensions = (9, 6) #is not squares is internal corners
+chess_dimensions = (9, 6)
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
-purple_color = (180, 50, 180) #bgr
-orange_color = (0, 165, 255) #bgr
+#colors in bgr
+purple_color = (180, 50, 180)
+orange_color = (0, 165, 255)
 
 
 
@@ -24,9 +25,9 @@ def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
 
     for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to proyective
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
 
-        new_x = int(np.round(x / w)) #round y paso a euclidean
+        new_x = int(np.round(x / w)) #round and convert to Euclidean
         new_y = int(np.round(y / w))
 
         transformed_points.append([new_x, new_y])
