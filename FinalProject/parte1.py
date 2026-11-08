@@ -27,9 +27,9 @@ frame1 = cv2.imread("./GeometriaProyectiva/FinalProject/datos/imagenes/img_001.j
 frame_height, frame_width, _ = frame1.shape
 
 chess_cell_size = 4
-chess_dimensions = (9, 6) #is not sqares is internal corners
-chess_width = chess_cell_size * chess_dimensions[0] # X axis
-chess_height = chess_cell_size * chess_dimensions[1] # Y axis
+chess_dimensions = (9, 6) #is not squares is internal corners
+chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
+chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
 #------------------Generate Chess Arrays
 chess_corners_real_world = np.array([
@@ -40,6 +40,7 @@ chess_corners_real_world = np.array([
 ])
 
 _, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
+cv2.drawChessboardCorners(frame1, chess_dimensions, chess_corners_image, _)
 chess_corners_image = np.array([
     chess_corners_image[45], #bottom left
     chess_corners_image[0],  #top left
@@ -48,8 +49,8 @@ chess_corners_image = np.array([
 ])
 
 #------------------Generate Homography #TODO: not use findhomography??
-Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) #Image points to Chess Board coordinates
-Homography_inv = np.linalg.inv(Homography) #Chess Board coordinates to Image points
+Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) #Image points to ChessBoard coordinates
+Homography_inv = np.linalg.inv(Homography) #ChessBoard coordinates to Image points
 
 #------------------Paint Sqare
 square_real_world = np.array([
