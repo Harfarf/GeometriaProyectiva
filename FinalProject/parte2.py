@@ -1,5 +1,4 @@
 import cv2
-import matplotlib.pyplot as plt
 import numpy as np
 
 
@@ -53,6 +52,22 @@ video = cv2.VideoWriter(
     (frame_width, frame_height)
 )
 
+squares_real_world = [
+    (np.array([
+        [0, 0],
+        [8, 0],
+        [8, 8],
+        [0, 8]
+    ]), orange_color),
+
+    (np.array([
+        [2, 2],
+        [10, 2],
+        [10, 10],
+        [2, 10]
+    ]), purple_color)
+]
+
 for i in range(1,735):
     frame_name = project_folder_path + f"/datos/imagenes/img_{i:03d}.jpg"
     current_frame = cv2.imread(frame_name)
@@ -77,29 +92,9 @@ for i in range(1,735):
     Homography = Homography / Homography[2, 2]
 
     #------Generate Squares per frame
-    square_real_world = np.array([
-        [0, 0],
-        [8, 0],
-        [8, 8],
-        [0, 8]
-    ])
-    square_in_image = ApplyHomographyToPoints(square_real_world, Homography)
-    cv2.drawContours(
-        current_frame, [square_in_image],
-        -1, orange_color, 3
-    )
-
-    square2_real_world = np.array([
-        [2, 2],
-        [10, 2],
-        [10, 10],
-        [2, 10]
-    ])
-    square2_in_image = ApplyHomographyToPoints(square2_real_world, Homography)
-    cv2.drawContours(
-        current_frame, [square2_in_image],
-        -1, purple_color, 3
-    )
+    for square, color in squares_real_world:
+        square_in_image = ApplyHomographyToPoints(square, Homography)
+        cv2.drawContours(current_frame, [square_in_image], -1, color, 3)
 
     #------Add frame to video
     video.write(current_frame)
