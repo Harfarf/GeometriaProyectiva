@@ -44,7 +44,7 @@ def GetHomographyDLT(sourcePoints, destinationPoints):
     #reshape into a 3x3 matrix
     H = h.reshape(3, 3)
 
-    #normalize so H[2, 2] = 1 (only if is not 0 already)
+    #normalize so H[2, 2] = 1 (only if is not 0)
     if H[2, 2] != 0:
         H = H / H[2, 2]
 
