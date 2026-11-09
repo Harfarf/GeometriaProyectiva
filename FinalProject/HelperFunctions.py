@@ -23,7 +23,7 @@ def ApplyHomographyToPoints(points, HomographyToApply):
 def GetHomographyDLT(sourcePoints, destinationPoints):
 
     if len(sourcePoints) != len(destinationPoints) or len(sourcePoints) < 4:
-        raise ValueError("At least 4 matching point pairs are required.")
+        raise ValueError("A min of 4 point pairs are required")
 
 
     #build A matrix: two rows per point correspondence
