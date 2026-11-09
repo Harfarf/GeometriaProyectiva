@@ -36,7 +36,7 @@ def GetHomographyDLT(sourcePoints, destinationPoints):
     A = np.array(A)
 
     #apply SVD
-    U, S, Vt = np.linalg.svd(A)
+    U, S, Vt = np.linalg.svd(A) #returns the transpose of V
 
     #take the last row of Vt (last column of V)
     h = Vt[-1]
