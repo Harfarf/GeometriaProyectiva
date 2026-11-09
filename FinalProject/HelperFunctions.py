@@ -29,9 +29,9 @@ def GetHomographyDLT(sourcePoints, destinationPoints):
     #build A matrix: two rows per point correspondence
     A = []
 
-    for (x, y), (u, v) in zip(sourcePoints, destinationPoints):
-        A.append([-x, -y, -1,  0,  0,  0, u*x, u*y, u])
-        A.append([ 0,  0,  0, -x, -y, -1, v*x, v*y, v])
+    for (ua, va), (ub, vb) in zip(sourcePoints, destinationPoints):
+        A.append([ua, va, 1,  0,  0,  0, -ua*ub, -va*ub, -ub])
+        A.append([ 0,  0,  0, ua, va, 1, -ua*vb, -va*vb, -vb])
 
     A = np.array(A)
 
