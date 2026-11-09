@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-#------------------Helper Functions
+#------------------Apply Homography to a passed point
 def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
 
@@ -19,12 +19,17 @@ def ApplyHomographyToPoints(points, HomographyToApply):
 
 
 
+#------------------Get Homography between 2 coordinate systems
+def GetHomographyDLT(sourcePoints, destinationPoints):
 
-def GetHomographyDLT(sourcePoints, destinyPoints):
-    A = []
+    if len(sourcePoints) != len(destinationPoints) or len(sourcePoints) < 4:
+        raise ValueError("At least 4 matching point pairs are required.")
+
 
     #build A matrix: two rows per point correspondence
-    for (x, y), (u, v) in zip(sourcePoints, destinyPoints):
+    A = []
+
+    for (x, y), (u, v) in zip(sourcePoints, destinationPoints):
         A.append([-x, -y, -1,  0,  0,  0, u*x, u*y, u])
         A.append([ 0,  0,  0, -x, -y, -1, v*x, v*y, v])
 
@@ -39,7 +44,8 @@ def GetHomographyDLT(sourcePoints, destinyPoints):
     #reshape into a 3x3 matrix
     H = h.reshape(3, 3)
 
-    #normalize so H[2, 2] = 1
-    H = H / H[2, 2]
+    #normalize so H[2, 2] = 1 (only if is not 0 already)
+    if H[2, 2] != 0:
+        H = H / H[2, 2]
 
     return H

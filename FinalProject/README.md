@@ -17,5 +17,4 @@ Se pueden usar NumPy, SciPy, matplotlib y las siguientes funciones de OpenCV:
 
 
 Questions???
-■ can I use cv2.findHomography
 ■ 1.1 hay que dibujar el gizmos??
