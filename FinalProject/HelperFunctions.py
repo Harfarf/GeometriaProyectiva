@@ -1,0 +1,45 @@
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+#------------------Helper Functions
+def ApplyHomographyToPoints(points, HomographyToApply):
+    transformed_points = []
+
+    for point in points:
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
+
+        new_x = int(np.round(x / w)) #round and convert to Euclidean
+        new_y = int(np.round(y / w))
+
+        transformed_points.append([new_x, new_y])
+
+    return np.array(transformed_points, dtype=np.int32)
+
+
+
+
+def GetHomographyDLT(sourcePoints, destinyPoints):
+    A = []
+
+    #build A matrix: two rows per point correspondence
+    for (x, y), (u, v) in zip(sourcePoints, destinyPoints):
+        A.append([-x, -y, -1,  0,  0,  0, u*x, u*y, u])
+        A.append([ 0,  0,  0, -x, -y, -1, v*x, v*y, v])
+
+    A = np.array(A)
+
+    #apply SVD
+    U, S, Vt = np.linalg.svd(A)
+
+    #take the last row of Vt (last column of V)
+    h = Vt[-1]
+
+    #reshape into a 3x3 matrix
+    H = h.reshape(3, 3)
+
+    #normalize so H[2, 2] = 1
+    H = H / H[2, 2]
+
+    return H

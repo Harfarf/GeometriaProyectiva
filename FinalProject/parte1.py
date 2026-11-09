@@ -2,6 +2,8 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
+import HelperFunctions
+
 
 
 #------------------Image Data
@@ -17,22 +19,6 @@ chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 #colors in bgr
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)
-
-
-
-#------------------Helper Functions
-def ApplyHomographyToPoints(points, HomographyToApply):
-    transformed_points = []
-
-    for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
-
-        new_x = int(np.round(x / w)) #round and convert to Euclidean
-        new_y = int(np.round(y / w))
-
-        transformed_points.append([new_x, new_y])
-
-    return np.array(transformed_points, dtype=np.int32)
 
 
 
@@ -54,8 +40,7 @@ chess_corners_image = np.array([
 ])
 
 #------------------Generate Homography #TODO: not use findhomography??
-Homography, _ = cv2.findHomography(chess_corners_image, chess_corners_real_world, cv2.RANSAC) # Image points → ChessBoard coordinates
-Homography = Homography / Homography[2, 2] #divide every element by last element so that last element is '1'
+Homography = HelperFunctions.GetHomographyDLT(chess_corners_image, chess_corners_real_world) # Image points → ChessBoard coordinates
 Homography_inv = np.linalg.inv(Homography) # ChessBoard coordinates → Image points
 
 #------------------Paint First Square
@@ -66,7 +51,7 @@ square_real_world = np.array([
     [8, 8],
     [0, 8]
 ])
-square_in_image = ApplyHomographyToPoints(square_real_world, Homography_inv)
+square_in_image = HelperFunctions.ApplyHomographyToPoints(square_real_world, Homography_inv)
 cv2.drawContours(
     square_in_chessBoard, [square_in_image],
     -1, orange_color, 3
@@ -80,14 +65,14 @@ square2_real_world = np.array([
     [10, 10],
     [2, 10]
 ])
-square2_in_image = ApplyHomographyToPoints(square2_real_world, Homography_inv)
+square2_in_image = HelperFunctions.ApplyHomographyToPoints(square2_real_world, Homography_inv)
 cv2.drawContours(
     square2_in_chessBoard, [square2_in_image],
     -1, purple_color, 3
 )
 
 #------------------Visualize Result
-plt.imshow(frame1)
+plt.imshow(square2_in_chessBoard)
 plt.show()
 
 #------------------Save Data

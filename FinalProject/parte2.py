@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 
+import HelperFunctions
 
 
 #------------------Image Data
@@ -17,22 +18,6 @@ chess_height = chess_cell_size * (chess_dimensions[1] - 1)
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)
 green_color = (100, 220, 0)
-
-
-
-#------------------Helper Functions
-def ApplyHomographyToPoints(points, HomographyToApply):
-    transformed_points = []
-
-    for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
-
-        new_x = int(np.round(x / w)) #round and convert to Euclidean
-        new_y = int(np.round(y / w))
-
-        transformed_points.append([new_x, new_y])
-
-    return np.array(transformed_points, dtype=np.int32)
 
 
 
@@ -103,12 +88,11 @@ for i in range(1,735):
     ])
 
     #------Generate Homography per frame
-    Homography, _ = cv2.findHomography(chess_corners_real_world, chess_corners_image, cv2.RANSAC)
-    Homography = Homography / Homography[2, 2]
+    Homography = HelperFunctions.GetHomographyDLT(chess_corners_real_world, chess_corners_image)
 
     #------Generate Squares per frame
     for square, color in squares_real_world:
-        square_in_image = ApplyHomographyToPoints(square, Homography)
+        square_in_image = HelperFunctions.ApplyHomographyToPoints(square, Homography)
         cv2.drawContours(current_frame, [square_in_image], -1, color, 3)
 
     #------Add frame to video
