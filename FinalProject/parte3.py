@@ -7,6 +7,13 @@ import ChessData
 
 
 
+Identity_Matrix = np.array([
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1]
+])
+
+
 #------------------Apply Matrixes to get extrinsic parameters
 Homography = HelperFunctions.GetHomographyDLT(ChessData.chess_corners_image, ChessData.chess_corners_real_world)
 K_calibration_matrix = np.loadtxt(ChessData.project_folder_path+"./datos/K.txt")
@@ -24,7 +31,17 @@ Translation_Vector_wc = np.array([[t[0]], [t[1]], [t[2]]])
 Rotation_Matrix_wc = np.column_stack((r1, r2, r3))
 
 #------Check if Rotation_Matrix_wc is a real Rotation Matrix
+rotation_Matrix_Determinant = np.linalg.det(Rotation_Matrix_wc) #check determinant
+orthonormal_check = np.transpose(Rotation_Matrix_wc) @ Rotation_Matrix_wc #check if orthonormality (orthogonal + normalized)
 
+if not np.isclose(rotation_Matrix_Determinant, 1):
+    print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because its determinant is " + str(rotation_Matrix_Determinant) + " instead of 1")
+
+if not np.allclose(orthonormal_check, Identity_Matrix):
+    print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because R.T @ R is not the identity")
+
+if np.isclose(rotation_Matrix_Determinant, 1) and np.allclose(orthonormal_check, Identity_Matrix):
+    print("Rotation_Matrix_wc IS a valid Rotation Matrix")
 
 #------------------Corrected Rotation Matrix
 Rotation_Vector_wc, _ = cv2.Rodrigues(Rotation_Matrix_wc)
