@@ -3,6 +3,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
+#------------------Cleaner prints: without scientific notation & up to 10 decimals
+np.set_printoptions(suppress=True, precision=10)
+
+
 #------------------Apply Homography to a passed point
 def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []

@@ -1,0 +1,34 @@
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+#------------------Image Data
+project_folder_path = "./GeometriaProyectiva/FinalProject"
+frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
+frame_height, frame_width, _ = frame1.shape
+
+chess_cell_size = 4
+chess_dimensions = (9, 6)
+chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
+chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
+
+#------------------Colors in bgr
+purple_color = (180, 50, 180)
+orange_color = (0, 165, 255)
+
+#------------------Chess Dimensions Arrays
+chess_corners_real_world = np.array([
+    [0, 0],
+    [0, chess_height],
+    [chess_width, chess_height],
+    [chess_width, 0]
+])
+
+_, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
+chess_corners_image = np.array([
+    chess_corners_image[45], #bottom left
+    chess_corners_image[0],  #top left
+    chess_corners_image[8],  #top right
+    chess_corners_image[53]  #bottom right
+])
