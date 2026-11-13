@@ -56,6 +56,8 @@ Rotation_Matrix_wc_corrected = np.column_stack((
     r3_corrected
 ))
 
+if np.isclose(np.linalg.det(Rotation_Matrix_wc_corrected), 1) and np.allclose(np.transpose(Rotation_Matrix_wc_corrected) @ Rotation_Matrix_wc_corrected, Identity_Matrix) :
+    print("Rotation_Matrix_wc_corrected IS a valid rotation matrix")
 
 #------------------Draw Axis
 dist_coeffs = np.zeros((5, 1))
