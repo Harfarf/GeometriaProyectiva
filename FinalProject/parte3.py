@@ -63,10 +63,10 @@ if np.isclose(np.linalg.det(Rotation_Matrix_wc_corrected), 1) and np.allclose(np
 #------------------Draw Axis
 dist_coeffs = np.zeros((5, 1))
 Rotation_Vector_wc, _ = cv2.Rodrigues(Rotation_Matrix_wc_corrected)
-cv2.drawFrameAxes(ChessData.frame1, K_calibration_matrix, dist_coeffs, Rotation_Vector_wc, Translation_Vector_wc, length=3, thickness=2)
+cv2.drawFrameAxes(ChessData.frame1, K_calibration_matrix, dist_coeffs, Rotation_Vector_wc, Translation_Vector_wc, length=8, thickness=3)
 
 #------------------Visualize Result
-plt.imshow(ChessData.frame1)
+plt.imshow(cv2.cvtColor(ChessData.frame1, cv2.COLOR_BGR2RGB))
 plt.show()
 
 #------------------Save Results
