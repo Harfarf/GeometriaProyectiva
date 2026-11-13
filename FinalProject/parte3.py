@@ -15,7 +15,7 @@ Identity_Matrix = np.array([
 
 
 #------------------Apply Matrixes to get extrinsic parameters
-Homography = HelperFunctions.GetHomographyDLT(ChessData.chess_corners_image, ChessData.chess_corners_real_world)
+Homography = HelperFunctions.GetHomographyDLT(ChessData.chess_corners_real_world, ChessData.chess_corners_image)
 K_calibration_matrix = np.loadtxt(ChessData.project_folder_path+"./datos/K.txt")
 
 K_inv_Homography = np.linalg.inv(K_calibration_matrix) @ Homography
@@ -37,18 +37,29 @@ orthonormal_check = np.transpose(Rotation_Matrix_wc) @ Rotation_Matrix_wc #check
 if not np.isclose(rotation_Matrix_Determinant, 1):
     print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because its determinant is " + str(rotation_Matrix_Determinant) + " instead of 1")
 
-if not np.allclose(orthonormal_check, Identity_Matrix):
+if not np.allclose(orthonormal_check, Identity_Matrix): #axis not perpendicular
     print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because R.T @ R is not the identity")
 
 if np.isclose(rotation_Matrix_Determinant, 1) and np.allclose(orthonormal_check, Identity_Matrix):
     print("Rotation_Matrix_wc IS a valid Rotation Matrix")
 
 #------------------Corrected Rotation Matrix
-Rotation_Vector_wc, _ = cv2.Rodrigues(Rotation_Matrix_wc)
+rotation_vectors = np.column_stack((r1, r2))
+U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
+rotation_matrix_corrected = U @ Vt
+r1_corrected = rotation_matrix_corrected[:, 0]
+r2_corrected = rotation_matrix_corrected[:, 1]
+r3_corrected = np.cross(r1_corrected, r2_corrected)
+Rotation_Matrix_wc_corrected = np.column_stack((
+    r1_corrected,
+    r2_corrected,
+    r3_corrected
+))
 
 
 #------------------Draw Axis
 dist_coeffs = np.zeros((5, 1))
+Rotation_Vector_wc, _ = cv2.Rodrigues(Rotation_Matrix_wc_corrected)
 cv2.drawFrameAxes(ChessData.frame1, K_calibration_matrix, dist_coeffs, Rotation_Vector_wc, Translation_Vector_wc, length=3, thickness=2)
 
 #------------------Visualize Result
