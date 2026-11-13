@@ -1,6 +1,7 @@
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+import os
 
 import HelperFunctions
 import ChessData
@@ -67,3 +68,15 @@ cv2.drawFrameAxes(ChessData.frame1, K_calibration_matrix, dist_coeffs, Rotation_
 #------------------Visualize Result
 plt.imshow(ChessData.frame1)
 plt.show()
+
+#------------------Save Results
+#save original extrinsic parameters
+np.savetxt(ChessData.project_folder_path + "/resultados/parte3_1_R.txt", Rotation_Matrix_wc)
+np.savetxt(ChessData.project_folder_path + "/resultados/parte3_1_t.txt", Translation_Vector_wc)
+
+#save corrected extrinsic parameters
+np.savetxt(ChessData.project_folder_path + "/resultados/parte3_2_R.txt", Rotation_Matrix_wc_corrected)
+np.savetxt(ChessData.project_folder_path + "/resultados/parte3_2_t.txt", Translation_Vector_wc)
+
+#save image
+cv2.imwrite(ChessData.project_folder_path + "/resultados/parte3.png", ChessData.frame1)
