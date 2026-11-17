@@ -47,9 +47,9 @@ if np.isclose(rotation_Matrix_Determinant, 1) and np.allclose(orthonormal_check,
 #------------------Corrected Rotation Matrix
 rotation_vectors = np.column_stack((r1, r2))
 U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
-rotation_matrix_corrected = U @ Vt
-r1_corrected = rotation_matrix_corrected[:, 0]
-r2_corrected = rotation_matrix_corrected[:, 1]
+closest_orthogonal_matrix = U @ Vt
+r1_corrected = closest_orthogonal_matrix[:, 0]
+r2_corrected = closest_orthogonal_matrix[:, 1]
 r3_corrected = np.cross(r1_corrected, r2_corrected)
 Rotation_Matrix_wc_corrected = np.column_stack((
     r1_corrected,

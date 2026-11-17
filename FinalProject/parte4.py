@@ -35,9 +35,9 @@ def GetProjectionMatrix(corners_real_world, corners_image):
     #----Rotation Matrix
     rotation_vectors = np.column_stack((r1, r2))
     U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
-    svd_matrix = U @ Vt
-    r1_corrected = svd_matrix[:, 0]
-    r2_corrected = svd_matrix[:, 1]
+    closest_orthogonal_matrix = U @ Vt
+    r1_corrected = closest_orthogonal_matrix[:, 0]
+    r2_corrected = closest_orthogonal_matrix[:, 1]
     r3_corrected = np.cross(r1_corrected, r2_corrected)
     Rotation_Matrix = np.column_stack((
         r1_corrected,
