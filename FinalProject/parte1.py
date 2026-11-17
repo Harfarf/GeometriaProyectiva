@@ -3,48 +3,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import HelperFunctions
+import ChessData
 
 
-
-#------------------Image Data
-project_folder_path = "./GeometriaProyectiva/FinalProject"
-frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
-frame_height, frame_width, _ = frame1.shape
-
-chess_cell_size = 4
-chess_dimensions = (9, 6)
-chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
-chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
-
-#colors in bgr
-purple_color = (180, 50, 180)
-orange_color = (0, 165, 255)
-
-
-
-#------------------Generate Chess Arrays
-chess_corners_real_world = np.array([
-    [0, 0],
-    [0, chess_height],
-    [chess_width, chess_height],
-    [chess_width, 0]
-])
-
-_, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
-#cv2.drawChessboardCorners(frame1, chess_dimensions, chess_corners_image, _)
-chess_corners_image = np.array([
-    chess_corners_image[45], #bottom left
-    chess_corners_image[0],  #top left
-    chess_corners_image[8],  #top right
-    chess_corners_image[53]  #bottom right
-])
-
-#------------------Generate Homography #TODO: not use findhomography??
-Homography = HelperFunctions.GetHomographyDLT(chess_corners_image, chess_corners_real_world) # Image points → ChessBoard coordinates
+#------------------Generate Homography
+Homography = HelperFunctions.GetHomographyDLT(ChessData.chess_corners_image, ChessData.chess_corners_real_world) # Image points → ChessBoard coordinates
 Homography_inv = np.linalg.inv(Homography) # ChessBoard coordinates → Image points
 
 #------------------Paint First Square
-square_in_chessBoard = frame1.copy()
+square_in_chessBoard = ChessData.frame1.copy()
 square_real_world = np.array([
     [0, 0],
     [8, 0],
@@ -54,11 +21,11 @@ square_real_world = np.array([
 square_in_image = HelperFunctions.ApplyHomographyToPoints(square_real_world, Homography_inv)
 cv2.drawContours(
     square_in_chessBoard, [square_in_image],
-    -1, orange_color, 3
+    -1, ChessData.orange_color, 3
 )
 
 #------------------Paint Second Square
-square2_in_chessBoard = frame1.copy()
+square2_in_chessBoard = ChessData.frame1.copy()
 square2_real_world = np.array([
     [2, 2],
     [10, 2],
@@ -68,7 +35,7 @@ square2_real_world = np.array([
 square2_in_image = HelperFunctions.ApplyHomographyToPoints(square2_real_world, Homography_inv)
 cv2.drawContours(
     square2_in_chessBoard, [square2_in_image],
-    -1, purple_color, 3
+    -1, ChessData.purple_color, 3
 )
 
 #------------------Visualize Result
@@ -76,6 +43,6 @@ plt.imshow(square2_in_chessBoard)
 plt.show()
 
 #------------------Save Data
-np.savetxt(project_folder_path +"/resultados/parte1_H.txt", Homography)
-cv2.imwrite(project_folder_path +"/resultados/parte1_2.png", square_in_chessBoard)
-cv2.imwrite(project_folder_path +"/resultados/parte1_3.png", square2_in_chessBoard)
+np.savetxt(ChessData.project_folder_path +"/resultados/parte1_H.txt", Homography)
+cv2.imwrite(ChessData.project_folder_path +"/resultados/parte1_2.png", square_in_chessBoard)
+cv2.imwrite(ChessData.project_folder_path +"/resultados/parte1_3.png", square2_in_chessBoard)

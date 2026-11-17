@@ -27,6 +27,7 @@ chess_corners_real_world = np.array([
 ])
 
 _, chess_corners_image = cv2.findChessboardCorners(frame1, chess_dimensions)
+#cv2.drawChessboardCorners(frame1, chess_dimensions, chess_corners_image, _)
 chess_corners_image = np.array([
     chess_corners_image[45], #bottom left
     chess_corners_image[0],  #top left
