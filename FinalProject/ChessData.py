@@ -16,6 +16,7 @@ chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 #------------------Colors in bgr
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)
+green_color = (100, 220, 0)
 
 #------------------Chess Dimensions Arrays
 chess_corners_real_world = np.array([
