@@ -8,13 +8,13 @@ import ChessData
 cube_size = ChessData.chess_cell_size * 2
 cube_points_real_world = np.array([
     [0, 0, 0],
-    [cube_size, 0, 0],
-    [cube_size, cube_size, 0],
     [0, cube_size, 0],
+    [cube_size, cube_size, 0],
+    [cube_size, 0, 0],
     [0, 0, cube_size],
-    [cube_size, 0, cube_size],
+    [0, cube_size, cube_size],
     [cube_size, cube_size, cube_size],
-    [0, cube_size, cube_size]
+    [cube_size, 0, cube_size],
 ])
 
 
@@ -83,15 +83,17 @@ for i in range(1,735):
         video.write(current_frame)
         continue
 
-    #------Get projection matrix per frame
+    #------Get & Apply projection matrix per frame
     Rotation_Matrix, Translation_Vector = GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
 
     #------------------Draw Cube
-    cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
     contours_face_1 = cube_points_in_image[:4]
     contours_face_2 = cube_points_in_image[4:]
+    contours_face_3 = np.array([cube_points_in_image[0],cube_points_in_image[4],cube_points_in_image[0],cube_points_in_image[0]])
+
     cv2.drawContours(current_frame, [contours_face_1], -1, ChessData.orange_color, thickness=cv2.FILLED)
-    cv2.drawContours(current_frame, [contours_face_2], -1, ChessData.green_color, thickness=cv2.FILLED)
+    cv2.drawContours(current_frame, [contours_face_2], -1, ChessData.purple_color, thickness=cv2.FILLED)
 
     #------Add frame to video
     video.write(current_frame)
