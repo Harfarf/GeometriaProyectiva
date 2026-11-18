@@ -88,12 +88,15 @@ for i in range(1,735):
     cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
 
     #------------------Draw Cube
-    contours_face_1 = cube_points_in_image[:4]
-    contours_face_2 = cube_points_in_image[4:]
-    contours_face_3 = np.array([cube_points_in_image[0],cube_points_in_image[4],cube_points_in_image[0],cube_points_in_image[0]])
+    contours_face_bottom = cube_points_in_image[:4]
+    contours_face_top = cube_points_in_image[4:]
+    contours_face_3 = np.array([cube_points_in_image[0],cube_points_in_image[4],cube_points_in_image[7],cube_points_in_image[3]])
+    contours_face_2 = np.array([cube_points_in_image[1],cube_points_in_image[5],cube_points_in_image[4],cube_points_in_image[0]])
 
-    cv2.drawContours(current_frame, [contours_face_1], -1, ChessData.orange_color, thickness=cv2.FILLED)
+    cv2.drawContours(current_frame, [contours_face_bottom], -1, ChessData.orange_color, thickness=cv2.FILLED)
     cv2.drawContours(current_frame, [contours_face_2], -1, ChessData.purple_color, thickness=cv2.FILLED)
+    cv2.drawContours(current_frame, [contours_face_3], -1, ChessData.cyan_color, thickness=cv2.FILLED)
+    cv2.drawContours(current_frame, [contours_face_top], -1, ChessData.green_color, thickness=cv2.FILLED)
 
     #------Add frame to video
     video.write(current_frame)

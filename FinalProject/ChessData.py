@@ -19,6 +19,10 @@ K_calibration_matrix = np.loadtxt(project_folder_path + "./datos/K.txt")
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)
 green_color = (100, 220, 0)
+cyan_color = (255, 220, 0)
+yellow_color = (0, 240, 255)
+lime_color = (50, 255, 130)
+
 
 #------------------Chess Dimensions Arrays
 chess_corners_real_world = np.array([
