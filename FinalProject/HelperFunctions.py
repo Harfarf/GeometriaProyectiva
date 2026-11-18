@@ -2,6 +2,8 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
+import ChessData
+
 
 #------------------Cleaner prints: without scientific notation & up to 10 decimals
 np.set_printoptions(suppress=True, precision=10)
@@ -53,3 +55,17 @@ def GetHomographyDLT(sourcePoints, destinationPoints):
         H = H / H[2, 2]
 
     return H
+
+
+
+#------------------Apply Projection Matrix to a passed point
+def ApplyProjectionToPoints(points, rotationMatrix, translationVector):
+    transformed_points = []
+
+    for point in points:
+        u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3))
+        new_u = u / w
+        new_v = v / w
+        transformed_points.append([new_u, new_v])
+
+    return np.array(transformed_points, dtype=np.int32).reshape(-1, 1, 2)

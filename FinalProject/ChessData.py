@@ -13,6 +13,8 @@ chess_dimensions = (9, 6)
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
+K_calibration_matrix = np.loadtxt(project_folder_path + "./datos/K.txt")
+
 #------------------Colors in bgr
 purple_color = (180, 50, 180)
 orange_color = (0, 165, 255)

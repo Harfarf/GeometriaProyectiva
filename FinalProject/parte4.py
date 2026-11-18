@@ -5,7 +5,19 @@ import HelperFunctions
 import ChessData
 
 
-K_calibration_matrix = np.loadtxt(ChessData.project_folder_path + "./datos/K.txt")
+cube_size = ChessData.chess_cell_size * 2
+cube_points_real_world = np.array([
+    [0, 0, 0],
+    [cube_size, 0, 0],
+    [cube_size, cube_size, 0],
+    [0, cube_size, 0],
+    [0, 0, cube_size],
+    [cube_size, 0, cube_size],
+    [cube_size, cube_size, cube_size],
+    [0, cube_size, cube_size]
+])
+
+
 dist_coeffs = np.zeros((5, 1))
 
 
@@ -22,7 +34,7 @@ def GetProjectionMatrix(corners_real_world, corners_image):
     
     Homography = HelperFunctions.GetHomographyDLT(corners_real_world, corners_image)
     
-    K_inv_Homography = np.linalg.inv(K_calibration_matrix) @ Homography
+    K_inv_Homography = np.linalg.inv(ChessData.K_calibration_matrix) @ Homography
     scale = 2 / (np.linalg.norm(K_inv_Homography[:, 0]) + np.linalg.norm(K_inv_Homography[:, 1]))
     K_inv_Homography = scale * K_inv_Homography #we use the scale to normalize
 
@@ -72,12 +84,14 @@ for i in range(1,735):
         continue
 
     #------Get projection matrix per frame
-    Rotation_Matrix, Translation_Matrix = GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    Rotation_Matrix, Translation_Vector = GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
 
-    #------------------Draw Axis
-    Rotation_Vector_wc, _ = cv2.Rodrigues(Rotation_Matrix)
-    cv2.drawFrameAxes(current_frame, K_calibration_matrix, dist_coeffs, Rotation_Vector_wc, Translation_Matrix, length=8, thickness=3)
-
+    #------------------Draw Cube
+    cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
+    contours_face_1 = cube_points_in_image[:4]
+    contours_face_2 = cube_points_in_image[4:]
+    cv2.drawContours(current_frame, [contours_face_1], -1, ChessData.orange_color, thickness=cv2.FILLED)
+    cv2.drawContours(current_frame, [contours_face_2], -1, ChessData.green_color, thickness=cv2.FILLED)
 
     #------Add frame to video
     video.write(current_frame)
