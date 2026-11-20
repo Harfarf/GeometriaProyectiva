@@ -21,45 +21,6 @@ cube_points_real_world = np.array([
 dist_coeffs = np.zeros((5, 1))
 
 
-#------------------Helper Functions
-def GetProjectionMatrix(corners_real_world, corners_image):
-
-    #----Get homography per frame
-    corners_image = np.array([
-        corners_image[45], #bottom left
-        corners_image[0],  #top left
-        corners_image[8],  #top right
-        corners_image[53]  #bottom right
-    ])
-    
-    Homography = HelperFunctions.GetHomographyDLT(corners_real_world, corners_image)
-    
-    K_inv_Homography = np.linalg.inv(ChessData.K_calibration_matrix) @ Homography
-    scale = 2 / (np.linalg.norm(K_inv_Homography[:, 0]) + np.linalg.norm(K_inv_Homography[:, 1]))
-    K_inv_Homography = scale * K_inv_Homography #we use the scale to normalize
-
-    t = K_inv_Homography[:, 2]
-    r1 = K_inv_Homography[:, 0]
-    r2 = K_inv_Homography[:, 1]
-
-    Translation_Vector = np.array([[t[0]], [t[1]], [t[2]]])
-
-    #----Rotation Matrix
-    rotation_vectors = np.column_stack((r1, r2))
-    U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
-    closest_orthogonal_matrix = U @ Vt
-    r1_corrected = closest_orthogonal_matrix[:, 0]
-    r2_corrected = closest_orthogonal_matrix[:, 1]
-    r3_corrected = np.cross(r1_corrected, r2_corrected)
-    Rotation_Matrix = np.column_stack((
-        r1_corrected,
-        r2_corrected,
-        r3_corrected
-    ))
-
-    return(Rotation_Matrix, Translation_Vector)
-
-
 
 #------------------Video Data
 codec = cv2.VideoWriter_fourcc(*"mp4v")
@@ -84,7 +45,7 @@ for i in range(1,735):
         continue
 
     #------Get & Apply projection matrix per frame
-    Rotation_Matrix, Translation_Vector = GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
     cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
 
     #------------------Draw Cube
