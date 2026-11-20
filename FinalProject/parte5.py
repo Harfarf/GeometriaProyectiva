@@ -2,7 +2,19 @@ import cv2
 import numpy as np
 
 import ChessData
-import parte4
+import HelperFunctions
+import datos.camera_calibration_show_extrinsics as CameraCalibration
+
+
+
+camera_poses = []
+
+
+
+
+
+
+CameraCalibration[ChessData.K_calibration_matrix] [0.064/2] [0.048/2] [40] [True]
 
 
 #------------------Video Data
@@ -27,8 +39,13 @@ for i in range(1,360):
         video.write(current_frame)
         continue
 
-    #------Get & Apply projection matrix per frame
-    Rotation_Matrix, Translation_Vector = parte4.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    #------Get & Save projection matrix per frame
+    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    camera_poses.append({
+        "frame": i,
+        "rotationMatrix": Rotation_Matrix.copy(),
+        "translationVector": Translation_Vector.copy()
+    })
 
 
     #------Add frame to video
