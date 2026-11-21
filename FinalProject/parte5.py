@@ -8,16 +8,12 @@ import HelperFunctions
 
 
 #------------------Helper Functions
-def DrawCameraPose(ax, rotation_matrix, translation_vector):
-    position = -rotation_matrix.T @ translation_vector
+def DrawCameraPose(axes_graph, rotation_matrix, translation_vector):
+    position = (-rotation_matrix.T @ translation_vector)
+    direction = rotation_matrix.T @ np.array([0, 0, 1])
 
-    ax.scatter(
-        position[0],
-        position[1],
-        position[2],
-        color='red',
-        s=30
-    )
+    axes_graph.scatter(*position, color='red', s=30)
+    axes_graph.quiver(*position, *direction, color='blue', length=0.5, normalize=True)
 
 
 
