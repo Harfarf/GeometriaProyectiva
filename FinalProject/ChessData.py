@@ -1,10 +1,9 @@
 import cv2
-import matplotlib.pyplot as plt
 import numpy as np
 
 
 #------------------Image Data
-project_folder_path = "./FinalProject"
+project_folder_path = "./GeometriaProyectiva/FinalProject"
 frame1 = cv2.imread(project_folder_path + "/datos/imagenes/img_001.jpg", cv2.IMREAD_COLOR)
 frame_height, frame_width, _ = frame1.shape
 
