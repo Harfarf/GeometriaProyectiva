@@ -13,7 +13,7 @@ def DrawCameraPose(axes_graph, rotation_matrix, translation_vector):
     direction = rotation_matrix.T @ np.array([0, 0, 1])
 
     axes_graph.scatter(*position, color='red', s=30)
-    axes_graph.quiver(*position, *direction, color='blue', length=0.5, normalize=True)
+    axes_graph.quiver(*position, *direction, color='blue', length=2, normalize=True)
 
 
 
@@ -24,6 +24,9 @@ space_3D = plt.figure(
     dpi=dots_per_inch
 )
 axes_graph_3D = space_3D.add_subplot(111, projection="3d")
+axes_graph_3D.set_xlim(0, 30)
+axes_graph_3D.set_ylim(-20, 0)
+axes_graph_3D.set_zlim(28, 40)
 
 
 
@@ -38,7 +41,7 @@ video = cv2.VideoWriter(
 
 
 #------------------Paint Squares in Video
-for i in range(1,100): #360
+for i in range(1,360):
     frame_name = ChessData.project_folder_path + f"/datos/imagenes/img_{i:03d}.jpg"
     current_frame = cv2.imread(frame_name)
 
