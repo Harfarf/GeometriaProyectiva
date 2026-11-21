@@ -39,7 +39,14 @@ cv2.drawContours(
 )
 
 #------------------Visualize Result
+plt.subplot(1, 2, 1)
+plt.imshow(square_in_chessBoard)
+plt.title("Square 1")
+
+plt.subplot(1, 2, 2)
 plt.imshow(square2_in_chessBoard)
+plt.title("Square 2")
+
 plt.show()
 
 #------------------Save Data
