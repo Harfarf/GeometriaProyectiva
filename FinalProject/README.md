@@ -16,15 +16,6 @@ Se pueden usar NumPy, SciPy, matplotlib y las siguientes funciones de OpenCV:
 
 
 
-Questions???
-■ 1.1 hay que dibujar el gizmos??
-
-
-
-
-
-
-
 
 
 
