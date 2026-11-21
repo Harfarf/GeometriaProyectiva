@@ -17,7 +17,7 @@ Identity_Matrix = np.array([
 
 #------------------Apply Matrixes to get extrinsic parameters
 Homography = HelperFunctions.GetHomographyDLT(ChessData.chess_corners_real_world, ChessData.chess_corners_image)
-K_calibration_matrix = np.loadtxt(ChessData.project_folder_path+"./datos/K.txt")
+K_calibration_matrix = ChessData.K_calibration_matrix
 
 K_inv_Homography = np.linalg.inv(K_calibration_matrix) @ Homography
 scale = 2 / (np.linalg.norm(K_inv_Homography[:, 0]) + np.linalg.norm(K_inv_Homography[:, 1]))

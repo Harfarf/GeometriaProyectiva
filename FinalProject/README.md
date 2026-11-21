@@ -31,6 +31,19 @@ Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los
 
 
 ----PARTE 3----
+A partir de la homografía calculada previamente y de la matriz de calibración K dada, obtenemos los parámetros extrínsecos de la cámara respecto al sistema de referencia del tablero: matriz de rotación y vector de traslación. Estos parámetros nos permiten transformar las coordenadas de puntos del tablero (mundo) al sistema de referencia de la cámara.
+
+Comenzamos calculando los parámetros mediante la fórmula H=K[r1,r2,t]. Conociendo K, despejamos los parámetros multiplicando por su inversa y aplicando un factor de escala. Así obtenemos t como vector traslación y r1 & r2 como las dos primeras columnas de la matriz rotación. Por último, obtenemos r3 calculando el producto vectorial entre ambos.
+
+Comprobamos si la matriz de rotación obtenida es válida verificando que su determinante sea 1 y que (Rt * R) sea la matriz identidad. Aunque la primera condición se cumple, la segunda no.
+
+Para corregirla, aplicamos SVD sobre las dos primeras columnas de la matriz de rotación y obtenemos la matriz ortogonal más cercana (R = U * Vt). A partir de estas dos columnas corregidas, construimos la tercera mediante el producto vectorial, obteniendo así una matriz de rotación válida.
+
+Por último, utilizamos la función cv2.Rodrigues para convertir la matriz de rotación corregida en un vector de rotación. Este, junto con el vector de traslación que ya teníamos, nos permite dibujar los ejes de coordenadas sobre la imagen.
+
+
+
+
 
 
 ----PARTE 4----
