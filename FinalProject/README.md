@@ -1,7 +1,10 @@
 
 #-------------EJECUCIÓN DEL PROYECTO-------------
 Cada script 'parteX' puede ejecutarse de forma independiente.
-Hay 2 scripts auxiliares a los que estos hacen referencia: 'ChessData' que contiene los datos de las medidas de imagen y tablero, y 'HelperFunctions' que contiene funciones que son llamadas en multiples ocasiones para así evitar código duplicado.
+Además, hay dos scripts auxiliares a los que hacen referencia los anteriores:
+    ■ ChessData: contiene los datos relacionados con las medidas de la imagen y del tablero.
+    ■ HelperFunctions: contiene funciones que se utilizan en varias ocasiones, evitando así la duplicación de código.
+Por último, la carpeta datos contiene los archivos externos necesarios para ejecutar el proyecto.
 
 
 #-------------ESTRUCTURA DEL PROYECTO-------------
@@ -11,10 +14,8 @@ Calculamos la Homografía entre el tablero y la imagen. Para ello, cogemos cuatr
 El orden de los vértices es en sentido horario empezando por la esquina inferior izquierda, ya que el eje de coordenadas del tablero tiene el eje Y hacia delante y el eje X hacia la derecha.
 
 Para obtener la homografía comenzamos construyendo la matriz A añadiendo dos filas por cada pareja de puntos dada. 
-
-Aplicamos el método SVD que descompone la matriz A en el producto de 3 matrices: U,S,V tanspuesta.
-
-Cogemos la última fila de V transpuesta y colocamos sus nueve elementos en una matriz 3x3, obteniendo así la homografía.
+Aplicamos el método SVD que descompone la matriz A en el producto de tres matrices: U,S,V tanspuesta.
+Cogemos la última fila de Vt y colocamos sus nueve elementos en una matriz 3x3, obteniendo así la homografía.
 
 Para dibujar los cuadrados sobre la imagen, primero definimos las coordenadas de sus vértices en el sistema de referencea del tablero. A continuación, aplicamos la homografía generada previamente para obtener las coordenadas de esos vértices en el plano de imagen.
 Por último, utilizamos cv2.drawCountors() para pintar las uniones entre dichos vértices sobre la imagen final.
@@ -43,10 +44,8 @@ Por último, utilizamos la función cv2.Rodrigues para convertir la matriz de ro
 
 
 
-
-
-
 ----PARTE 4----
+
 
 
 ----PARTE 5----
