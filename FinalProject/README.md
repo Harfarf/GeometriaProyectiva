@@ -21,8 +21,13 @@ Por último, utilizamos cv2.drawCountors() para pintar las uniones entre dichos 
 
 
 
-
 ----PARTE 2----
+Utilizamos el mismo proceso que en la Parte 1 pero aplicándolo a cada frame del video que vamos a generar.
+
+Para cada frame recalculamos la homografía. Esto es necesario porque aunque las coordenadas de las esquinas en el sistema de referencia del tablero no cambian, sus coordenadas en el sistema de referencia de la imagen sí, debido al movimiento relativo de la cámara respecto al tablero.
+
+Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los puntos definidos de las figuras a dibujar, y utilizamos nuevamente cv2.drawContours para representarlas.
+
 
 
 ----PARTE 3----
