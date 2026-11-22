@@ -12,6 +12,7 @@ chess_dimensions = (9, 6)
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
+#------------------Calibration matrix: camera's intrinsic parameters. Constant as long as its configuration doesn't change.
 K_calibration_matrix = np.loadtxt(project_folder_path + "./datos/K.txt")
 
 #------------------Colors in bgr

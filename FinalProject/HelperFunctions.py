@@ -100,7 +100,7 @@ def ApplyProjectionToPoints(points, rotationMatrix, translationVector):
 
     for point in points:
         u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3))
-        new_u = u / w
+        new_u = u / w #convert to Euclidean
         new_v = v / w
         transformed_points.append([new_u, new_v])
 
