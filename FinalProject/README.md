@@ -34,7 +34,7 @@ Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los
 ----PARTE 3----
 A partir de la homografía calculada previamente y de la matriz de calibración K dada, obtenemos los parámetros extrínsecos de la cámara respecto al sistema de referencia del tablero: matriz de rotación y vector de traslación. Estos parámetros nos permiten transformar las coordenadas de puntos del tablero (mundo) al sistema de referencia de la cámara.
 
-Comenzamos calculando los parámetros mediante la fórmula H=K[r1,r2,t]. Conociendo K, despejamos los parámetros multiplicando por su inversa y aplicando un factor de escala. Así obtenemos t como vector traslación y r1 & r2 como las dos primeras columnas de la matriz rotación. Por último, obtenemos r3 calculando el producto vectorial entre ambos.
+Comenzamos calculando los parámetros mediante la fórmula H=K[r1,r2,t]. Conociendo K, despejamos los parámetros multiplicando H por su inversa y aplicando un factor de escala. Así obtenemos t como vector traslación y r1 & r2 como las dos primeras columnas de la matriz rotación. Por último, obtenemos r3 calculando el producto vectorial entre ambos.
 
 Comprobamos si la matriz de rotación obtenida es válida verificando que su determinante sea 1 y que (Rt * R) sea la matriz identidad. Aunque la primera condición se cumple, la segunda no.
 
@@ -69,6 +69,8 @@ Por último, generamos cada frame de la representación 3D y lo añadimos al ví
 ■ cv2.findHomography -> para comprobar los resultados de GetHomographyDLT.
 ■ cv2.drawChessboardCorners -> para comprobar la detección del tablero.
 ■ np.set_printoptions -> para mostrar los valores de forma más clara.
+
+■ https://shimat.github.io/opencvsharp_docs/html/65a804ed-b1c1-be29-1b8a-84b9f2d2465e.htm -> cómo aplicar Cv2.Rodrigues
 
 ■ https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.add_subplot.html -> para crear el espacio de representación 3D
 ■ https://legacy-docs.opencv.org/4.x/d9/d0c/group__calib3d.html -> para consultar la transformación entre los sistemas de referencia del mundo y de la cámara
