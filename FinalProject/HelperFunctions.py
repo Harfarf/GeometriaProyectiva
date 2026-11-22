@@ -56,7 +56,7 @@ def ApplyHomographyToPoints(points, HomographyToApply):
 
 
 
-#------------------Get Projection Matrix (Tcw)
+#------------------Get Pose (Tcw)
 def GetExtrinsicParameters(corners_real_world, corners_image):
 
     #----Get homography per frame
