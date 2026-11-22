@@ -67,6 +67,7 @@ Utilizamos un proceso similar al de la Parte 4, recorriendo los frames del víde
 Para cada frame, calculamos los parámetros extrínsecos de la cámara a partir de las esquinas del tablero detectadas en la imagen, obteniendo así su pose respecto al sistema de referencia del tablero.
 
 A continuación, representamos la pose de la cámara mediante un punto que indica su posición y una flecha que indica su dirección, utilizando matplotlib para crear la representación 3D.
+Para calcular la posición de la cámara en el sistema de referencia del tablero, partimos de la fórmula (xc = R * xw + t) y la despejamos teniendo en cuenta que el centro de la cámara tiene coordenadas (0,0,0) en su propio sistema de referencia.
 Por último, generamos cada frame de la representación 3D y lo añadimos al vídeo, que guardamos al terminar.
 
 
