@@ -10,7 +10,7 @@ import HelperFunctions
 #------------------Helper Functions
 def DrawCameraPose(axes_graph, rotation_matrix, translation_vector):
     position = -(rotation_matrix.T @ translation_vector) #xc = R * xw + t
-    direction = rotation_matrix.T @ np.array([0, 0, 1]) #lookAt camera vector in camera coordinate system * inverse rotation to get direction in chessboard coordinates system
+    direction = rotation_matrix.T @ np.array([0, 0, 1]) #lookAt camera vector in camera coordinate system * inverse rotation (cw) = direction in chessboard coordinates system (wc)
 
     axes_graph.scatter(*position, color='red', s=30)
     axes_graph.quiver(*position, *direction, color='blue', length=2, normalize=True)
