@@ -1,4 +1,7 @@
+
+--------------------------------------------------
 #-------------EJECUCIÓN DEL PROYECTO-------------
+--------------------------------------------------
 Cada script 'parteX' puede ejecutarse de forma independiente.
 Además, hay dos scripts auxiliares a los que hacen referencia los anteriores:
     ■ ChessData: contiene los datos relacionados con las medidas de la imagen y del tablero.
@@ -7,7 +10,10 @@ Por último, la carpeta datos contiene los archivos externos necesarios para eje
 
 
 
+--------------------------------------------------
 #-------------ESTRUCTURA DEL PROYECTO-------------
+--------------------------------------------------
+
 ----PARTE 1----
 Calculamos la Homografía (transformación que relaciona los puntos entre dos planos) entre el tablero y la imagen. Para ello, cogemos cuatro puntos del tablero (las esquinas) y sus correspondientes puntos en el plano de imagen, obtenidos mediante findChessboardCorners().
 
@@ -65,7 +71,9 @@ Por último, generamos cada frame de la representación 3D y lo añadimos al ví
 
 
 
-#-------------REFERENCIAS-------------
+--------------------------------------------------
+#-------------------REFERENCIAS-------------------
+--------------------------------------------------
 ■ cv2.findHomography -> para comprobar los resultados de GetHomographyDLT.
 ■ cv2.drawChessboardCorners -> para comprobar la detección del tablero.
 ■ np.set_printoptions -> para mostrar los valores de forma más clara.
@@ -79,8 +87,9 @@ Por último, generamos cada frame de la representación 3D y lo añadimos al ví
 
 
 
-
-#-------------LIMITACIONES-------------
+--------------------------------------------------
+#------------------LIMITACIONES-------------------
+--------------------------------------------------
 Se pueden usar NumPy, SciPy, matplotlib y las siguientes funciones de OpenCV:
 ■ imread, imwrite, imshow, waitKey y destroyAllWindows.
 ■ split, merge y cvtColor.
