@@ -50,7 +50,7 @@ for i in range(1,360):
     if not corners_found: continue
 
     #------Get & paint camera pose
-    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image) #ChessBoard coordinates → Camera coordinates
     DrawCameraPose(axes_graph_3D, Rotation_Matrix, Translation_Vector)
 
     #------Render the painted pose

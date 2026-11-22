@@ -45,7 +45,7 @@ for i in range(1,735):
         continue
 
     #------Get & Apply projection matrix per frame
-    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image)
+    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image) #ChessBoard coordinates → Camera coordinates
     cube_points_in_image = HelperFunctions.ApplyProjectionToPoints(cube_points_real_world, Rotation_Matrix, Translation_Vector)
 
     #------------------Draw Cube
