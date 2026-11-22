@@ -79,7 +79,7 @@ def GetProjectionMatrix(corners_real_world, corners_image):
 
     Translation_Vector = np.array([[t[0]], [t[1]], [t[2]]])
 
-    #----Rotation Matrix
+    #----Rotation Matrix - using SVD
     rotation_vectors = np.column_stack((r1, r2))
     U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
     closest_orthogonal_matrix = U @ Vt

@@ -34,10 +34,10 @@ Rotation_Matrix_wc = np.column_stack((r1, r2, r3))
 rotation_Matrix_Determinant = np.linalg.det(Rotation_Matrix_wc) #check determinant
 orthonormal_check = np.transpose(Rotation_Matrix_wc) @ Rotation_Matrix_wc #check if orthonormality (orthogonal + normalized)
 
-if not np.isclose(rotation_Matrix_Determinant, 1):
+if not np.isclose(rotation_Matrix_Determinant, 1): #proper rotation, not a reflection
     print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because its determinant is " + str(rotation_Matrix_Determinant) + " instead of 1")
 
-if not np.allclose(orthonormal_check, Identity_Matrix): #axis not perpendicular
+if not np.allclose(orthonormal_check, Identity_Matrix): #perpendicular axis + norm 1
     print("Rotation_Matrix_wc is NOT a valid Rotation Matrix because R.T @ R is not the identity")
 
 if np.isclose(rotation_Matrix_Determinant, 1) and np.allclose(orthonormal_check, Identity_Matrix):
