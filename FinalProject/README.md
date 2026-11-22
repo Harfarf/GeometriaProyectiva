@@ -27,7 +27,7 @@ Utilizamos el mismo proceso que en la Parte 1 pero aplicándolo a cada frame del
 
 Para cada frame recalculamos la homografía. Esto es necesario porque aunque las coordenadas de las esquinas en el sistema de referencia del tablero no cambian, sus coordenadas en el sistema de referencia de la imagen sí, debido al movimiento relativo de la cámara respecto al tablero.
 
-Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los puntos definidos de las figuras a dibujar, y utilizamos nuevamente cv2.drawContours para representarlas.
+Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los puntos definidos de las figuras a dibujar, y utilizamos nuevamente cv2.drawContours() para representarlas.
 
 
 
@@ -40,12 +40,18 @@ Comprobamos si la matriz de rotación obtenida es válida verificando que su det
 
 Para corregirla, aplicamos SVD sobre las dos primeras columnas de la matriz de rotación y obtenemos la matriz ortogonal más cercana (R = U * Vt). A partir de estas dos columnas corregidas, construimos la tercera mediante el producto vectorial, obteniendo así una matriz de rotación válida.
 
-Por último, utilizamos la función cv2.Rodrigues para convertir la matriz de rotación corregida en un vector de rotación. Este, junto con el vector de traslación que ya teníamos, nos permite dibujar los ejes de coordenadas sobre la imagen.
+Por último, utilizamos la función cv2.Rodrigues() para convertir la matriz de rotación corregida en un vector de rotación. Este, junto con el vector de traslación que ya teníamos, nos permite dibujar los ejes de coordenadas sobre la imagen.
 
 
 
 ----PARTE 4----
+Comenzamos definiendo los ocho vértices de un cubo en el sistema de referencia del tablero, estableciendo su tamaño como el doble del de una casilla.
 
+A continuación, utilizamos un proceso similar al de la Parte 2, recorriendo todos los frames del vídeo y detectando las esquinas del tablero mediante cv2.findChessboardCorners().
+
+Para cada frame, calculamos los parámetros extrínsecos siguiendo la misma fórmula utilizada en la Parte 3. Con estos valores calculamos las coordenadas de los vértices del cubo correspondientes al plano de imagen mediante la fórmula ([u, v, w] = K * (R * Punto + t)), y pasamos este punto obtenido a coordenadas euclídeas: (u,v).
+
+Por último, agrupamos los vértices obtenidos para definir las seis caras del cubo y utilizamos cv2.drawContours() para dibujarlas. Añadimos cada frame al vídeo y, al terminar, lo guardamos.
 
 
 ----PARTE 5----

@@ -6,20 +6,6 @@ import ChessData
 np.set_printoptions(suppress=True, precision=10)
 
 
-#------------------Apply Homography to a passed point
-def ApplyHomographyToPoints(points, HomographyToApply):
-    transformed_points = []
-
-    for point in points:
-        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
-
-        new_x = int(np.round(x / w)) #round and convert to Euclidean
-        new_y = int(np.round(y / w))
-
-        transformed_points.append([new_x, new_y])
-
-    return np.array(transformed_points, dtype=np.int32)
-
 
 
 #------------------Get Homography between 2 coordinate systems
@@ -53,19 +39,20 @@ def GetHomographyDLT(sourcePoints, destinationPoints):
 
     return H
 
-
-
-#------------------Apply Projection Matrix to a passed point
-def ApplyProjectionToPoints(points, rotationMatrix, translationVector):
+#------------------Apply Homography to a passed point
+def ApplyHomographyToPoints(points, HomographyToApply):
     transformed_points = []
 
     for point in points:
-        u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3))
-        new_u = u / w
-        new_v = v / w
-        transformed_points.append([new_u, new_v])
+        x, y, w = HomographyToApply @ np.array([point[0], point[1], 1]) #convert to Proyective
 
-    return np.array(transformed_points, dtype=np.int32).reshape(-1, 1, 2)
+        new_x = int(np.round(x / w)) #round and convert to Euclidean
+        new_y = int(np.round(y / w))
+
+        transformed_points.append([new_x, new_y])
+
+    return np.array(transformed_points, dtype=np.int32)
+
 
 
 
@@ -106,3 +93,15 @@ def GetProjectionMatrix(corners_real_world, corners_image):
     ))
 
     return(Rotation_Matrix, Translation_Vector)
+
+#------------------Apply Projection Matrix to a passed point
+def ApplyProjectionToPoints(points, rotationMatrix, translationVector):
+    transformed_points = []
+
+    for point in points:
+        u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3))
+        new_u = u / w
+        new_v = v / w
+        transformed_points.append([new_u, new_v])
+
+    return np.array(transformed_points, dtype=np.int32).reshape(-1, 1, 2)
