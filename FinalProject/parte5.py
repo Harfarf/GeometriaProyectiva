@@ -9,8 +9,8 @@ import HelperFunctions
 
 #------------------Helper Functions
 def DrawCameraPose(axes_graph, rotation_matrix, translation_vector):
-    position = -(rotation_matrix.T @ translation_vector)
-    direction = rotation_matrix.T @ np.array([0, 0, 1])
+    position = -(rotation_matrix.T @ translation_vector) #xc = R * xw + t
+    direction = rotation_matrix.T @ np.array([0, 0, 1]) #lookAt camera vector in camera coordinate system * inverse rotation to get direction in chessboard coordinates system
 
     axes_graph.scatter(*position, color='red', s=30)
     axes_graph.quiver(*position, *direction, color='blue', length=2, normalize=True)
@@ -50,7 +50,7 @@ for i in range(1,360):
     if not corners_found: continue
 
     #------Get & paint camera pose
-    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image) #ChessBoard coordinates → Camera coordinates
+    Rotation_Matrix, Translation_Vector = HelperFunctions.GetProjectionMatrix(ChessData.chess_corners_real_world, chess_corners_image) #ChessBoard coordinates → Camera coordinates (Tcw)
     DrawCameraPose(axes_graph_3D, Rotation_Matrix, Translation_Vector)
 
     #------Render the painted pose

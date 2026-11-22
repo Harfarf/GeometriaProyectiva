@@ -56,7 +56,7 @@ def ApplyHomographyToPoints(points, HomographyToApply):
 
 
 
-#------------------Get Projection Matrix
+#------------------Get Projection Matrix (Tcw)
 def GetProjectionMatrix(corners_real_world, corners_image):
 
     #----Get homography per frame
