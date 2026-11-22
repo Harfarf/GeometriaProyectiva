@@ -86,16 +86,3 @@ Se pueden usar NumPy, SciPy, matplotlib y las siguientes funciones de OpenCV:
 ■ La clase VideoWriter.
 ■ findChessboardCorners y drawChessboardCorners.
 ■ Las funciones definidas en camera_calibration_show_extrinsics.py.
-
-
-
-
-
-
-//-------------------
-cuál es el plano que uso
-POR QUE son esas coordenadas de los puntos
-relacion teoria con practica
-cuak es la homografia
-
-
