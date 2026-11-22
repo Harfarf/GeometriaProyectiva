@@ -9,7 +9,7 @@ import HelperFunctions
 
 #------------------Helper Functions
 def DrawCameraPose(axes_graph, rotation_matrix, translation_vector):
-    position = (-rotation_matrix.T @ translation_vector)
+    position = -(rotation_matrix.T @ translation_vector)
     direction = rotation_matrix.T @ np.array([0, 0, 1])
 
     axes_graph.scatter(*position, color='red', s=30)
