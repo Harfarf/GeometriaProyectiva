@@ -99,7 +99,7 @@ def Project3DPointsToImage(points, rotationMatrix, translationVector):
     transformed_points = []
 
     for point in points:
-        u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3))
+        u, v, w = ChessData.K_calibration_matrix @ ((rotationMatrix @ point) + translationVector.reshape(3)) #U = K*(R * Pw + t)
         new_u = u / w #convert to Euclidean
         new_v = v / w
         transformed_points.append([new_u, new_v])
