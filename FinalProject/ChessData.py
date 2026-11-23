@@ -12,17 +12,6 @@ chess_dimensions = (9, 6)
 chess_width = chess_cell_size * (chess_dimensions[0] - 1) # X axis
 chess_height = chess_cell_size * (chess_dimensions[1] - 1) # Y axis
 
-#------------------Calibration matrix: camera's intrinsic parameters. Constant as long as its configuration doesn't change.
-K_calibration_matrix = np.loadtxt(project_folder_path + "./datos/K.txt")
-
-#------------------Colors in bgr
-purple_color = (180, 50, 180)
-orange_color = (0, 165, 255)
-green_color = (100, 220, 0)
-cyan_color = (255, 220, 0)
-yellow_color = (0, 240, 255)
-pink_color = (150, 100, 230)
-
 
 #------------------Chess Dimensions Arrays
 chess_corners_real_world = np.array([
@@ -40,3 +29,15 @@ chess_corners_image = np.array([
     chess_corners_image[8],  #top right
     chess_corners_image[53]  #bottom right
 ])
+
+
+#------------------Calibration matrix: camera's intrinsic parameters. Constant as long as its configuration doesn't change.
+K_calibration_matrix = np.loadtxt(project_folder_path + "./datos/K.txt")
+
+#------------------Colors in bgr
+purple_color = (180, 50, 180)
+orange_color = (0, 165, 255)
+green_color = (100, 220, 0)
+cyan_color = (255, 220, 0)
+yellow_color = (0, 240, 255)
+pink_color = (150, 100, 230)
