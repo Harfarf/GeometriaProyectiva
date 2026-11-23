@@ -95,7 +95,7 @@ def GetExtrinsicParameters(corners_real_world, corners_image):
     return(Rotation_Matrix, Translation_Vector)
 
 #------------------Apply Projection Matrix to a passed point
-def ApplyProjectionToPoints(points, rotationMatrix, translationVector):
+def Project3DPointsToImage(points, rotationMatrix, translationVector):
     transformed_points = []
 
     for point in points:
