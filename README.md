@@ -34,7 +34,7 @@ Para ello:
 - Se recalcula la homografía en cada frame para adaptarse al movimiento de la cámara.
 - Se genera el vídeo final mediante `cv2.VideoWriter()`.
 
-Más información en [`Video Edition/README.md`](Video%20Edition/README.md).
+Más información en [`Video Edition/README.md`](VideoEdition/README.md).
 
 ---
 
@@ -52,7 +52,7 @@ El proyecto está dividido en cinco partes:
 
 Además, se incluyen los módulos auxiliares `ChessData` y `HelperFunctions`, así como la carpeta `datos/`, que contiene los archivos externos necesarios para ejecutar el proyecto.
 
-Más información en [`Final Project/README.md`](Final%20Project/README.md).
+Más información en [`Final Project/README.md`](FinalProject/README.md).
 
 ---
 
