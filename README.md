@@ -19,7 +19,7 @@ Se incluyen ejemplos de:
 - Aplicación de transformaciones mediante `cv2.warpPerspective()`.
 - Manipulación de píxeles, canales de color y regiones de interés (ROI).
 
-Más información en [`Image Edition/README.md`](Image%20Edition/README.md).
+Más información en [`Image Edition/README.md`](ImageEdition/README.md).
 
 ---
 
