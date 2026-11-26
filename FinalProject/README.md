@@ -29,6 +29,7 @@ Cogemos la última fila de Vt y colocamos sus nueve elementos en una matriz 3x3,
 Para dibujar los cuadrados sobre la imagen, primero definimos las coordenadas de sus vértices en el sistema de referencia del tablero. A continuación, aplicamos la homografía generada previamente para obtener las coordenadas de esos vértices en el plano de imagen.
 Por último, utilizamos cv2.drawContours() para pintar las uniones entre dichos vértices sobre la imagen final.
 
+![Part 1](resultados/parte1_2.png)
 
 
 `----PARTE 2----`
@@ -38,6 +39,7 @@ Para cada frame recalculamos la homografía. Esto es necesario porque, aunque la
 
 Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los puntos definidos de las figuras a dibujar, y utilizamos nuevamente cv2.drawContours() para representarlas.
 
+[View Part 2 video](resultados/parte2.mp4)
 
 
 `----PARTE 3----`
@@ -51,6 +53,7 @@ Para corregirla, aplicamos SVD sobre las dos primeras columnas de la matriz de r
 
 Por último, utilizamos la función cv2.Rodrigues() para convertir la matriz de rotación corregida en un vector de rotación. Este, junto con el vector de traslación que ya teníamos, nos permite dibujar los ejes de coordenadas sobre la imagen.
 
+![Part 3](resultados/parte3.png)
 
 
 `----PARTE 4----`
@@ -62,6 +65,7 @@ Para cada frame, calculamos los parámetros extrínsecos siguiendo la misma fór
 
 Por último, agrupamos los vértices obtenidos para definir las seis caras del cubo y utilizamos cv2.drawContours() para dibujarlas. Añadimos cada frame al vídeo y, al terminar, lo guardamos.
 
+[View Part 4 video](resultados/parte4.mp4)
 
 
 `----PARTE 5----`
@@ -73,6 +77,7 @@ A continuación, representamos la pose de la cámara mediante un punto que indic
 Para calcular la posición de la cámara en el sistema de referencia del tablero, partimos de la fórmula (xc = R * xw + t) y la despejamos teniendo en cuenta que el centro de la cámara tiene coordenadas (0,0,0) en su propio sistema de referencia.
 Por último, generamos cada frame de la representación 3D y lo añadimos al vídeo, que guardamos al terminar.
 
+[View Part 5 video](resultados/parte5.mp4)
 
 ---
 ---
