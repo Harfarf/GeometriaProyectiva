@@ -29,7 +29,7 @@ Cogemos la última fila de Vt y colocamos sus nueve elementos en una matriz 3x3,
 Para dibujar los cuadrados sobre la imagen, primero definimos las coordenadas de sus vértices en el sistema de referencia del tablero. A continuación, aplicamos la homografía generada previamente para obtener las coordenadas de esos vértices en el plano de imagen.
 Por último, utilizamos cv2.drawContours() para pintar las uniones entre dichos vértices sobre la imagen final.
 
-![Part 1](resultados/parte1_2.png)
+![Part 1](resultados/parte1_3.png)
 
 
 `----PARTE 2----`
