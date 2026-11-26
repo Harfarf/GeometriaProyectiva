@@ -1,9 +1,13 @@
-# Image Edition
+--------------------------------------------------
+IMAGE EDITION
+--------------------------------------------------
 
 This project explores image manipulation and geometric transformations using Python, NumPy, OpenCV and Matplotlib.
 
 It covers basic image processing operations as well as the application of projective geometry concepts to digital images.
 
+---
+---
 
 ## Contents
 
@@ -39,8 +43,8 @@ Contains practical examples of basic image manipulation using OpenCV and NumPy.
 Displays the installed versions of Python and the main libraries used in the project.
 
 
-
-
+---
+---
 ## Requirements
 
 - Python
@@ -54,6 +58,8 @@ Install the required libraries:
 pip install numpy matplotlib opencv-python
 ```
 
+---
+---
 ## Execution
 
 Run the main implementation from the project directory:
