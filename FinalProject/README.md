@@ -39,7 +39,7 @@ Para cada frame recalculamos la homografía. Esto es necesario porque, aunque la
 
 Una vez obtenida la homografía correspondiente al frame, la aplicamos sobre los puntos definidos de las figuras a dibujar, y utilizamos nuevamente cv2.drawContours() para representarlas.
 
-[View Part 2 video](resultados/parte2.mp4)
+![Part 2](resultados/parte2.gif)
 
 
 `----PARTE 3----`
