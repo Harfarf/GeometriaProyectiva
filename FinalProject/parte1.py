@@ -50,6 +50,6 @@ plt.title("Square 2")
 plt.show()
 
 #------------------Save Data
-np.savetxt(ChessData.project_folder_path +"/resultados/parte1_H.txt", Homography)
+np.savetxt(ChessData.project_folder_path +"/resultados/parte1_H.txt", Homography_inv)
 cv2.imwrite(ChessData.project_folder_path +"/resultados/parte1_2.png", square_in_chessBoard)
 cv2.imwrite(ChessData.project_folder_path +"/resultados/parte1_3.png", square2_in_chessBoard)

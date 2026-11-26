@@ -82,7 +82,7 @@ def GetExtrinsicParameters(corners_real_world, corners_image):
     #----Rotation Matrix - using SVD
     rotation_vectors = np.column_stack((r1, r2))
     U, S, Vt = np.linalg.svd(rotation_vectors, full_matrices=False)
-    closest_orthogonal_matrix = U @ Vt
+    closest_orthogonal_matrix = U @ Vt #3rows × 2columns
     r1_corrected = closest_orthogonal_matrix[:, 0]
     r2_corrected = closest_orthogonal_matrix[:, 1]
     r3_corrected = np.cross(r1_corrected, r2_corrected)
