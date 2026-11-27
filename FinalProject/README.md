@@ -65,7 +65,7 @@ Para cada frame, calculamos los parámetros extrínsecos siguiendo la misma fór
 
 Por último, agrupamos los vértices obtenidos para definir las seis caras del cubo y utilizamos cv2.drawContours() para dibujarlas. Añadimos cada frame al vídeo y, al terminar, lo guardamos.
 
-[View Part 4 video](resultados/parte4.mp4)
+![Part 4](resultados/parte4.gif)
 
 
 `----PARTE 5----`
@@ -77,7 +77,7 @@ A continuación, representamos la pose de la cámara mediante un punto que indic
 Para calcular la posición de la cámara en el sistema de referencia del tablero, partimos de la fórmula (xc = R * xw + t) y la despejamos teniendo en cuenta que el centro de la cámara tiene coordenadas (0,0,0) en su propio sistema de referencia.
 Por último, generamos cada frame de la representación 3D y lo añadimos al vídeo, que guardamos al terminar.
 
-[View Part 5 video](resultados/parte5.mp4)
+![Part 5](resultados/parte5.gif)
 
 ---
 ---
